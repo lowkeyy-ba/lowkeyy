@@ -1,0 +1,24 @@
+<h1>Carrito</h1>
+<div id="lista"></div>
+
+<button onclick="enviarPedido()">Finalizar compra</button>
+
+<script>
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+let lista = document.getElementById("lista");
+
+carrito.forEach(p => {
+  lista.innerHTML += `<p>${p.nombre} - $${p.precio}</p>`;
+});
+
+function enviarPedido() {
+  let mensaje = "Hola quiero comprar:%0A";
+
+  carrito.forEach(p => {
+    mensaje += `- ${p.nombre} $${p.precio}%0A`;
+  });
+
+  window.location.href = `https://wa.me/549XXXXXXXXXX?text=${mensaje}`;
+}
+</script>
